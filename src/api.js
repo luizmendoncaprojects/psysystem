@@ -1,5 +1,10 @@
 // KiWave API client. In dev, CRA proxies /api to the API server (package.json "proxy").
+// Demo never talks to the server: a visitor's real login cookie must not pull real data in or receive demo writes.
+let demo = false;
+export const enableDemo = () => { demo = true; };
+
 async function req(path, { method = 'GET', body } = {}) {
+  if (demo) throw Object.assign(new Error('Indisponível na demonstração.'), { status: 0 });
   let r;
   try {
     r = await fetch(`/api${path}`, {

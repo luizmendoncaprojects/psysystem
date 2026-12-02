@@ -2,6 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 3000 },
+    { "name": "build", "runtimeExecutable": "npx", "runtimeArgs": ["--yes", "serve@14.2.4", "-s", "build", "-l", "3001"], "port": 3001 },
     { "name": "api", "runtimeExecutable": "npm", "runtimeArgs": ["run", "api"], "port": 4000 }
   ]
 }
